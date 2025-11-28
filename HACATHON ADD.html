@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleRack – Clothing Store</title>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe8f8, #dff6ff);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            background: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #444;
+        }
+
+        #cart-icon {
+            font-size: 22px;
+            cursor: pointer;
+            position: relative;
+            user-select: none;
+        }
+
+        #cart-count {
+            background: red;
+            padding: 4px 8px;
+            color: white;
+            border-radius: 50%;
+            font-size: 14px;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            padding: 30px;
+        }
+
+        .product {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            transition: 0.3s;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .product:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .product img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .product img:hover {
+            transform: scale(1.1);
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: #ff4da6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e60073;
+        }
+
+        .cart-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ffffff;
+            padding: 15px 25px;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>StyleRack</h1>
+        <div id="cart-icon">
+            🛒 <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <section class="product-grid">
+
+        <figure class="product">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="T-shirt">
+            <figcaption>Casual T-Shirt – ₹499</figcaption>
+            <button onclick="addToCart(499)">Add to Cart</button>
+        </figure>
+
+        <figure class="product">
+            <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600" alt="Hoodie">
+            <figcaption>premium jeans – ₹899</figcaption>
+            <button onclick="addToCart(899)">Add to Cart</button>
+        </figure>
+
+        <figure class="product">
+            <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600" alt="Jeans">
+            <figcaption>crop shirt – ₹1199</figcaption>
+            <button onclick="addToCart(1199)">Add to Cart</button>
+          </figure>
+
+
+        
+
+ 
+    </section>
+
+    <div class="cart-box">
+        <h3>Total Cost: ₹<span id="total">0</span></h3>
+    </div>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function addToCart(price) {
+            cart.push(price);
+            total += price;
+
+            document.getElementById("total").textContent = total;
+            document.getElementById("cart-count").textContent = cart.length;
+
+            animateCart();
+        }
+
+        function animateCart() {
+            const cartIcon = document.getElementById("cart-icon");
+            cartIcon.style.transform = "scale(1.2)";
+            setTimeout(() => {
+                cartIcon.style.transform = "scale(1)";
+            }, 200);
+        }
+    </script>
+
+</body>
+</html>
